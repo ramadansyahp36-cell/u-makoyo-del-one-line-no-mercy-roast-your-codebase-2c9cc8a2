@@ -59,6 +59,9 @@ def main(argv):
         os.makedirs(parent, exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="") as f:
         f.write(line)
+    # Read it back: what the grader reads must be exactly the roast.
+    with open(out, encoding="utf-8") as f:
+        assert f.read() == line, "output does not match the roast"
     return 0
 
 
